@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVG Test</title>
+    <style>
+        body { background: #f5f5f5; padding: 20px; }
+        .svg-container { background: white; padding: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>SVG Test</h1>
+    <div class="svg-container">
+        <svg width="800" height="600" viewBox="0 0 800 600" style="background: #f9fafb; border-radius: 8px;">
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="#9CA3AF" />
+                </marker>
+                <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity="0.1"/>
+                </filter>
+            </defs>
+            
+            <!-- 中心节点 -->
+            <g>
+                <rect x="330" y="280" width="140" height="40" rx="6" fill="#E0E7FF" stroke="#4F46E5" strokeWidth="2" filter="url(#shadow)" />
+                <text x="400" y="305" textAnchor="middle" fill="#4F46E5" fontSize="12" fontWeight="500">销售额</text>
+                <g transform="translate(340, 286)">
+                    <rect x="0" y="0" width="28" height="16" rx="3" fill="#D1FAE5" />
+                    <text x="14" y="11" textAnchor="middle" fill="#047857" fontSize="10" fontWeight="500">ADS</text>
+                </g>
+            </g>
+            
+            <!-- 上游节点 -->
+            <g>
+                <rect x="200" y="100" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#D1D5DB" strokeWidth="2" filter="url(#shadow)" />
+                <text x="270" y="125" textAnchor="middle" fill="#374151" fontSize="12" fontWeight="500">销售明细表</text>
+                <g transform="translate(210, 106)">
+                    <rect x="0" y="0" width="28" height="16" rx="3" fill="#DBEAFE" />
+                    <text x="14" y="11" textAnchor="middle" fill="#1E40AF" fontSize="10" fontWeight="500">DWD</text>
+                </g>
+                <g transform="translate(242, 106)">
+                    <rect x="0" y="0" width="24" height="16" rx="3" fill="#FED7AA" />
+                    <text x="12" y="11" textAnchor="middle" fill="#C2410C" fontSize="10" fontWeight="500">T</text>
+                </g>
+            </g>
+            
+            <!-- 连线 -->
+            <line x1="270" y1="140" x2="270" y2="200" stroke="#9CA3AF" strokeWidth="2" markerEnd="url(#arrowhead)" />
+            <line x1="270" y1="200" x2="400" y2="280" stroke="#9CA3AF" strokeWidth="2" markerEnd="url(#arrowhead)" />
+        </svg>
+    </div>
+</body>
+</html>

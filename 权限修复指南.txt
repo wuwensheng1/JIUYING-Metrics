@@ -1,0 +1,66 @@
+# 🔧 npm权限问题修复方法
+
+## 问题原因
+npm缓存文件夹权限不正确，导致无法安装依赖。
+
+## 解决方法
+
+### 方案一：手动终端命令（推荐）
+
+打开终端，按顺序执行以下命令：
+
+```bash
+# 1. 修复npm权限（复制粘贴整行）
+sudo chown -R 501:20 "/Users/wensheng/.npm"
+
+# 2. 进入项目目录
+cd /Users/wensheng/Documents/trae_projects/qyzk
+
+# 3. 设置淘宝镜像
+npm config set registry https://registry.npmmirror.com
+
+# 4. 安装依赖
+npm install
+
+# 5. 启动项目
+npm run dev
+```
+
+### 方案二：手动设置权限后再安装
+
+如果方案一提示需要密码，按顺序执行：
+
+```bash
+# 1. 先修复权限（会提示输入密码）
+sudo chown -R $(whoami) ~/.npm
+
+# 2. 进入项目目录
+cd /Users/wensheng/Documents/trae_projects/qyzk
+
+# 3. 配置镜像
+npm config set registry https://registry.npmmirror.com
+
+# 4. 安装
+npm install
+
+# 5. 启动
+npm run dev
+```
+
+## 快速验证
+
+安装完成后，可以打开浏览器访问：
+👉 http://localhost:3000/
+
+默认账号：
+- 用户名：`admin`
+- 密码：`admin123`
+
+---
+
+💡 **提示**：如果还是不行，可以尝试删除 `~/.npm` 文件夹后再试：
+```bash
+rm -rf ~/.npm
+```
+
+项目位置：`/Users/wensheng/Documents/trae_projects/qyzk`

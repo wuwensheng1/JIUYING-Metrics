@@ -1,0 +1,22 @@
+groups:
+  - name: slo-recording-rules
+    interval: 30s
+    rules:
+      - record: slo:api_availability:ratio_rate5m
+        expr: |
+          sum(rate(metric_platform_api_success_total[5m]))
+          /
+          (sum(rate(metric_platform_api_success_total[5m])) + sum(rate(metric_platform_api_error_total[5m])))
+
+      - record: slo:api_latency_p99:seconds_rate5m
+        expr: histogram_quantile(0.99, sum(rate(metric_platform_api_latency_seconds_bucket[5m])) by (le))
+
+      - record: slo:api_latency_p95:seconds_rate5m
+        expr: histogram_quantile(0.95, sum(rate(metric_platform_api_latency_seconds_bucket[5m])) by (le))
+
+      - record: slo:api_latency_p50:seconds_rate5m
+        expr: histogram_quantile(0.50, sum(rate(metric_platform_api_latency_seconds_bucket[5m])) by (le))
+
+      - record: slo:error_budget_remaining:ratio
+        expr: |
+          (1 - 0.001) - (1 - slo:api_availability:ratio_rate5m)

@@ -1,0 +1,204 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: metric_mysql
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_CHARACTER_SET_SERVER: utf8mb4
+      MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - metric_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:15
+    container_name: metric_postgres
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/init-postgres.sh
+    networks:
+      - metric_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supersonic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: metric_redis
+    restart: unless-stopped
+    env_file: ../.env
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - metric_net
+
+  supersonic:
+    image: tencentmusic/supersonic:latest
+    container_name: metric_supersonic
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: ../.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      SUPERSONIC_HOST: 0.0.0.0
+      SUPERSONIC_PORT: 9080
+    ports:
+      - "9080:9080"
+    volumes:
+      - supersonic_data:/usr/src/app/supersonic-standalone
+    networks:
+      - metric_net
+
+  doris-fe:
+    image: apache/doris:2.0.3-fe
+    container_name: metric_doris_fe
+    restart: unless-stopped
+    environment:
+      FE_SERVERS: fe1:127.0.0.1:9010
+      FE_ID: 1
+    ports:
+      - "9030:9030"
+      - "8030:8030"
+    volumes:
+      - doris_fe_data:/opt/apache-doris/fe/doris-meta
+    networks:
+      - metric_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8030/api/bootstrap"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  doris-be:
+    image: apache/doris:2.0.3-be
+    container_name: metric_doris_be
+    restart: unless-stopped
+    depends_on:
+      doris-fe:
+        condition: service_healthy
+    environment:
+      FE_SERVERS: fe1:doris-fe:9010
+      BE_ADDR: doris-be:9050
+    ports:
+      - "8040:8040"
+    volumes:
+      - doris_be_data:/opt/apache-doris/be/storage
+    networks:
+      - metric_net
+
+  dolphinscheduler:
+    image: apache/dolphinscheduler-standalone-server:3.2.1
+    container_name: metric_dolphinscheduler
+    restart: unless-stopped
+    ports:
+      - "12345:12345"
+      - "25333:25333"
+    env_file: ../.env
+    environment:
+      DATABASE_TYPE: mysql
+      DATABASE_HOST: ${MYSQL_HOST}
+      DATABASE_PORT: ${MYSQL_PORT}
+      DATABASE_USERNAME: root
+      DATABASE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      DATABASE_DATABASE: dolphinscheduler
+      REGISTRY_PLUGIN_DIR: zookeeper
+    volumes:
+      - ds_data:/opt/dolphinscheduler
+    networks:
+      - metric_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:12345/dolphinscheduler/ui/version"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+  metric-api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: metric_api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      supersonic:
+        condition: service_started
+    env_file: ../.env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST}:${MYSQL_PORT}/${MYSQL_DATABASE}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      SPRING_DATA_REDIS_HOST: ${REDIS_HOST}
+      SPRING_DATA_REDIS_PORT: ${REDIS_PORT}
+      SUPERSONIC_BASE_URL: http://supersonic:9080
+      SUPERSONIC_USERNAME: metric_admin
+      SUPERSONIC_PASSWORD: ${SUPERSONIC_PASSWORD}
+      SUPERSONIC_AGENT_ID: "1"
+      DOLPHINSCHEDULER_API_URL: http://dolphinscheduler:12345
+      DOLPHINSCHEDULER_API_TOKEN: ${DOLPHINSCHEDULER_API_TOKEN}
+      DORIS_FE_HOST: ${DORIS_FE_HOST}
+      DORIS_FE_PORT: "9030"
+      DORIS_HTTP_PORT: "8030"
+    ports:
+      - "8080:8080"
+    networks:
+      - metric_net
+
+  metric-web:
+    build:
+      context: ..
+      dockerfile: Dockerfile.web
+    container_name: metric_web
+    restart: unless-stopped
+    depends_on:
+      - metric-api
+    ports:
+      - "80:80"
+    networks:
+      - metric_net
+
+volumes:
+  mysql_data:
+  postgres_data:
+  redis_data:
+  supersonic_data:
+  doris_fe_data:
+  doris_be_data:
+  ds_data:
+
+networks:
+  metric_net:
+    driver: bridge

@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  namesrv:
+    image: apache/rocketmq:5.1.4
+    container_name: metric-platform-namesrv
+    command: sh mqnamesrv
+    ports:
+      - "9876:9876"
+    environment:
+      JAVA_OPT_EXT: "-Xms256m -Xmx256m"
+    networks:
+      - monitoring
+
+  broker:
+    image: apache/rocketmq:5.1.4
+    container_name: metric-platform-broker
+    command: sh mqbroker -n namesrv:9876 -c /home/rocketmq/conf/broker.conf
+    ports:
+      - "10911:10911"
+      - "10909:10909"
+    environment:
+      JAVA_OPT_EXT: "-Xms512m -Xmx512m"
+    volumes:
+      - ./broker.conf:/home/rocketmq/conf/broker.conf:ro
+      - rocketmq-store:/home/rocketmq/store
+    depends_on:
+      - namesrv
+    networks:
+      - monitoring
+
+  dashboard:
+    image: apacherocketmq/rocketmq-dashboard:latest
+    container_name: metric-platform-mq-dashboard
+    ports:
+      - "8082:8080"
+    environment:
+      JAVA_OPTS: "-Drocketmq.namesrv.addr=namesrv:9876"
+    depends_on:
+      - namesrv
+    networks:
+      - monitoring
+
+volumes:
+  rocketmq-store:
+
+networks:
+  monitoring:
+    driver: bridge
