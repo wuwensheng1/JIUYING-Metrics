@@ -113,7 +113,7 @@ export const SemanticSync: React.FC = () => {
     <div className="p-6 max-w-6xl mx-auto">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">语义同步管理</h1>
-        <p className="text-gray-500 mt-1">管理指标中台与 SuperSonic 语义层的双向同步</p>
+        <p className="text-gray-500 mt-1">管理 JIUYING Metrics 与 SuperSonic 语义层的双向同步</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">

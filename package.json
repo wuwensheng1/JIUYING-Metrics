@@ -1,8 +1,8 @@
 {
-  "name": "jiuying-metric-platform",
+  "name": "jiuying-metrics",
   "private": true,
   "version": "2.0.0",
-  "description": "九婴指标中台 - 以指标串联业务，驱动数据决策",
+  "description": "JIUYING Metrics - Enterprise metric platform driven by indicator lifecycle",
   "type": "module",
   "scripts": {
     "dev": "vite",

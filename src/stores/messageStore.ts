@@ -75,7 +75,7 @@ const defaultMessages: Message[] = [
     id: 4,
     type: 'system',
     title: '系统通知',
-    content: '您的账号已成功开通数据中台指标平台全部功能',
+    content: '您的账号已成功开通 JIUYING Metrics 全部功能',
     source: 'system',
     isRead: true,
     create_time: '2024-01-23 10:00',

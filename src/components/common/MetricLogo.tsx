@@ -27,7 +27,7 @@ export const MetricLogo: React.FC<MetricLogoProps> = ({
       {showText && (
         <div className="flex flex-col leading-none">
           <span className={`font-extrabold text-lg tracking-wider ${textColor}`}>JIUYING</span>
-          <span className={`text-[10px] tracking-[0.2em] mt-0.5 ${textColor} opacity-60`}>METRIC PLATFORM</span>
+          <span className={`text-[10px] tracking-[0.2em] mt-0.5 ${textColor} opacity-60`}>METRICS</span>
         </div>
       )}
     </div>

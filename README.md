@@ -1,8 +1,8 @@
-# 九婴指标中台 (JIUYING Metric Platform)
+# JIUYING Metrics
 
-> 以指标串联业务，驱动数据决策
+> Enterprise metric platform driven by indicator lifecycle
 
-企业级智能指标中台，围绕指标生命周期（定义→开发→治理→消费），构建统一的指标管理体系。
+JIUYING Metrics 是一款企业级指标平台，围绕指标生命周期（定义→开发→治理→消费），构建统一的指标管理体系。
 
 ## 快速开始
 

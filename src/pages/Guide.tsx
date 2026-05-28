@@ -426,7 +426,7 @@ export const Guide: React.FC = () => {
             <div>
               <h3 className="font-semibold text-gray-900">核心思想</h3>
               <p className="text-sm text-gray-500">
-                指标中台以指标为第一公民 — 定义→开发→治理→消费，每一步都围绕指标服务
+                JIUYING Metrics 以指标为第一公民 — 定义→开发→治理→消费，每一步都围绕指标服务
               </p>
             </div>
           </div>

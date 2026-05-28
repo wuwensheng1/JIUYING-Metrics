@@ -155,7 +155,7 @@ export const Login: React.FC = () => {
         </Card>
 
         <p className="text-center text-sm text-gray-400 mt-6">
-          © 2024 数据中台指标管理平台. All rights reserved.
+          © 2026 JIUYING Metrics. All rights reserved.
         </p>
       </div>
     </div>
