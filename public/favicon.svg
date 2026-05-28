@@ -1,0 +1,55 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="snakeBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1B2A"/>
+      <stop offset="30%" stop-color="#1B263B"/>
+      <stop offset="50%" stop-color="#3D2D6B"/>
+      <stop offset="70%" stop-color="#2D1F5B"/>
+      <stop offset="100%" stop-color="#0D1B2A"/>
+    </linearGradient>
+    <linearGradient id="snakeHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7BA3D9" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#B8A5F0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7BA3D9" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M50,92 Q30,85 22,70 Q15,55 28,42 Q42,32 58,38 Q70,45 68,62 Q65,78 50,85 Q38,90 35,92 Z" fill="url(#snakeBody)"/>
+  <path d="M50,85 Q65,75 75,62 Q82,48 72,38 Q62,30 50,35 Q38,42 35,58 Q32,72 45,78 Q58,82 50,85" fill="url(#snakeBody)"/>
+  <path d="M58,68 Q72,55 80,42 Q85,32 75,25 Q65,20 58,28 Q52,35 52,50 Q52,62 58,68" fill="url(#snakeBody)"/>
+
+  <path d="M50,92 Q40,86 32,76" stroke="url(#snakeHighlight)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M50,85 Q60,78 68,68" stroke="url(#snakeHighlight)" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M58,68 Q68,58 75,48" stroke="url(#snakeHighlight)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+  <path d="M35,18 L30,8 L40,12 L35,16 L30,18 L35,16" fill="url(#snakeBody)"/>
+  <path d="M32,10 L35,12 L38,10" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M50,12 L46,2 L56,8 L50,14 L60,12 L50,14" fill="url(#snakeBody)"/>
+  <path d="M48,4 L52,6 L56,4" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M68,16 L66,6 L78,12 L68,18 L80,20 L68,18" fill="url(#snakeBody)"/>
+  <path d="M67,8 L71,10 L75,8" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M78,32 L78,22 L70,26 L74,34 L80,36 L74,34" fill="url(#snakeBody)"/>
+  <path d="M77,24 L80,26 L83,24" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M82,52 L86,42 L76,46 L72,56 L78,58 L72,56" fill="url(#snakeBody)"/>
+  <path d="M84,44 L86,46 L88,44" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M76,70 L82,60 L72,64 L68,74 L74,76 L68,74" fill="url(#snakeBody)"/>
+  <path d="M78,62 L80,64 L82,62" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M60,82 L68,72 L58,76 L52,86 L58,88 L52,86" fill="url(#snakeBody)"/>
+  <path d="M62,74 L64,76 L66,74" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M42,84 L36,74 L46,78 L52,88 L46,90 L52,88" fill="url(#snakeBody)"/>
+  <path d="M40,76 L42,78 L44,76" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <path d="M24,70 L18,60 L28,64 L34,74 L28,76 L34,74" fill="url(#snakeBody)"/>
+  <path d="M22,62 L24,64 L26,62" stroke="url(#snakeHighlight)" stroke-width="1" stroke-linecap="round" fill="none"/>
+
+  <path d="M52,40 L56,30 L64,36 L62,46 L54,44 L62,42" fill="url(#snakeBody)"/>
+  <circle cx="58" cy="34" r="1.5" fill="#E2E8F0"/>
+  <path d="M54,30 L52,26" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round"/>
+</svg>

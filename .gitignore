@@ -17,6 +17,7 @@ dist/
 *.iml
 .vscode/
 *.swp
+.trae/
 
 # OS
 .DS_Store
@@ -37,6 +38,10 @@ dump.rdb
 # Coverage
 coverage/
 .nyc_output/
+
+# Test
+test-results/
+playwright-report/
 
 # Misc
 *.bak

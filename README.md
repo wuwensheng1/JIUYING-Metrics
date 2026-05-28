@@ -1,17 +1,10 @@
-# 数据中台指标平台
+# 九婴指标中台 (JIUYING Metric Platform)
 
-企业级智能数据中台原型，基于 React + TypeScript + Vite + Tailwind CSS 构建。
+> 以指标串联业务，驱动数据决策
 
-## 🚀 快速开始
+企业级智能指标中台，围绕指标生命周期（定义→开发→治理→消费），构建统一的指标管理体系。
 
-### 方式一：使用启动脚本（推荐）
-
-```bash
-chmod +x start.sh
-./start.sh
-```
-
-### 方式二：手动启动
+## 快速开始
 
 ```bash
 # 安装依赖
@@ -28,93 +21,77 @@ npm run dev
 - 用户名：`admin`
 - 密码：`admin123`
 
-## 📁 项目结构
+## 核心理念
+
+### 指标生命周期
+
+平台以指标生命周期为主线，贯穿四大阶段：
+
+| 阶段 | 颜色 | 说明 |
+|------|------|------|
+| ① 定义指标 | 🟢 绿色 | 指标目录、原始指标、衍生指标、维度、标签、组织架构、指标模型 |
+| ② 开发接入 | 🔵 蓝色 | 数据源、调度任务、流水线、指标解析、语义同步、Schema映射 |
+| ③ 治理管控 | 🟠 橙色 | 质量规则、标准管理、血缘分析、指标审批、审计日志、权限管理 |
+| ④ 消费分析 | 🟣 紫色 | 智能问数、指标看板、指标报告、指标对比、指标画像、推送服务 |
+
+### 角色快速入门
+
+- **指标管理员**：定义指标 → 指标目录 → 原始指标 → 衍生指标 → 指标模型
+- **数据分析师**：消费分析 → 智能问数 → 指标看板 → 指标报告
+- **业务决策者**：消费分析 → 指标看板 → 指标对比 → 指标画像
+
+## 项目结构
 
 ```
 qyzk/
 ├── src/
-│   ├── components/         # 组件目录
-│   │   ├── common/        # 通用组件
-│   │   │   ├── Badge.tsx
-│   │   │   ├── Button.tsx
-│   │   │   ├── Card.tsx
-│   │   │   ├── Input.tsx
-│   │   │   ├── Modal.tsx
-│   │   │   ├── Pagination.tsx
-│   │   │   ├── Select.tsx
-│   │   │   └── Table.tsx
-│   │   └── layout/        # 布局组件
-│   │       ├── Header.tsx
-│   │       ├── MainLayout.tsx
-│   │       └── Sidebar.tsx
-│   ├── pages/             # 页面组件
-│   │   ├── Login.tsx
-│   │   ├── Dashboard.tsx
-│   │   ├── Ask.tsx
-│   │   ├── AtomicMetric.tsx
-│   │   ├── DerivedMetric.tsx
-│   │   ├── MetricTag.tsx
-│   │   ├── DataSource.tsx
-│   │   ├── Schedule.tsx
-│   │   └── Profile.tsx
-│   ├── stores/            # 状态管理
-│   │   ├── authStore.ts
-│   │   └── appStore.ts
-│   ├── types/            # TypeScript 类型定义
-│   │   └── index.ts
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
-├── public/
-├── .trae/
-│   └── documents/        # 项目文档
-│       ├── PRD.md
-│       └── 技术架构文档.md
-└── package.json
+│   ├── components/
+│   │   ├── common/          # 通用组件（Badge, Button, Card, Table, Modal...）
+│   │   ├── layout/          # 布局组件（Header, Sidebar, MainLayout）
+│   │   ├── metric/          # 指标组件（血缘, 版本）
+│   │   ├── approval/        # 审批组件
+│   │   └── dashboard/       # 看板组件
+│   ├── pages/               # 页面组件（40+页面）
+│   ├── services/            # API服务层（30+服务）
+│   ├── stores/              # Zustand状态管理
+│   ├── hooks/               # 自定义Hooks
+│   ├── types/               # TypeScript类型定义
+│   └── config/              # 配置文件
+├── backend/                 # Java后端（Spring Boot）
+│   ├── metric-api/          # API模块
+│   ├── metric-core/         # 核心模块
+│   ├── metric-infra/        # 基础设施模块
+│   └── metric-common/       # 公共模块
+├── docker/                  # Docker部署配置
+├── e2e/                     # E2E测试
+├── public/                  # 静态资源
+└── docs/                    # 文档
 ```
 
-## 🎨 设计规范
+## 技术栈
 
-### 色彩系统
-
-| 用途 | 色值 | 说明 |
-|------|------|------|
-| 主色 | `#10B981` | 按钮、强调元素 |
-| 主色悬停 | `#059669` | 按钮悬停状态 |
-| 背景色 | `#FFFFFF` | 页面背景 |
-| 侧边栏背景 | `#1F2937` | 深灰色侧边栏 |
-| 文本主色 | `#111827` | 主要文字 |
-| 文本次色 | `#6B7280` | 次要文字 |
-| 边框色 | `#E5E7EB` | 分割线和边框 |
-
-### 字体
-
-- 主字体：Inter, system-ui
-- 代码字体：JetBrains Mono, monospace
-
-## 📱 功能模块
-
-1. **工作台** - 首页数据概览和快捷入口
-2. **智能问数** - 自然语言查询和分析
-3. **原始指标管理** - 原始指标CRUD
-4. **衍生指标管理** - 衍生指标CRUD
-5. **指标标签** - 标签字典管理
-6. **数据源管理** - 数据源配置和管理
-7. **调度任务** - 任务调度管理
-8. **个人中心** - 个人信息设置
-
-## 🛠️ 技术栈
+### 前端
 
 - **框架**: React 18.2.0
-- **语言**: TypeScript 5.3.3
+- **语言**: TypeScript 5.2.2
 - **构建工具**: Vite 5.1.4
 - **样式**: Tailwind CSS 3.4.1
 - **路由**: React Router 6.22.0
 - **状态管理**: Zustand 4.5.0
+- **图表**: Recharts 2.12.0
 - **图标**: Lucide React 0.344.0
-- **提示**: React Hot Toast 2.4.1
+- **HTTP**: Axios 1.16.0
 
-## 📝 开发命令
+### 后端
+
+- **框架**: Spring Boot
+- **数据库**: PostgreSQL / Apache Doris
+- **调度**: Apache DolphinScheduler
+- **消息队列**: Apache RocketMQ
+- **服务注册**: Nacos
+- **监控**: Prometheus + Grafana
+
+## 开发命令
 
 ```bash
 # 开发环境
@@ -128,8 +105,33 @@ npm run preview
 
 # 代码检查
 npm run lint
+
+# 单元测试
+npm run test
+
+# E2E测试
+npm run test:e2e
 ```
 
-## 📄 许可证
+## 设计规范
+
+### 色彩系统
+
+| 用途 | 色值 | 说明 |
+|------|------|------|
+| 定义阶段 | `#22C55E` | 绿色 - 指标定义 |
+| 开发阶段 | `#3B82F6` | 蓝色 - 开发接入 |
+| 治理阶段 | `#F97316` | 橙色 - 治理管控 |
+| 消费阶段 | `#A855F7` | 紫色 - 消费分析 |
+| 侧边栏背景 | `#111827` | 深色侧边栏 |
+| 文本主色 | `#F9FAFB` | 侧边栏文字 |
+| 页面背景 | `#F9FAFB` | 浅灰背景 |
+
+### 字体
+
+- 主字体：Inter, system-ui
+- 代码字体：JetBrains Mono, monospace
+
+## 许可证
 
 MIT License

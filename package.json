@@ -1,7 +1,8 @@
 {
-  "name": "qyzk",
+  "name": "jiuying-metric-platform",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
+  "description": "九婴指标中台 - 以指标串联业务，驱动数据决策",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -48,5 +49,14 @@
     "typescript": "^5.2.2",
     "vite": "^5.1.4",
     "vitest": "^3.2.4"
-  }
+  },
+  "keywords": [
+    "metric-platform",
+    "data-middleware",
+    "indicator-management",
+    "react",
+    "typescript",
+    "tailwindcss"
+  ],
+  "license": "MIT"
 }
